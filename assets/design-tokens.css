@@ -1,0 +1,226 @@
+/* =========================================================================
+ * presenter-skill · Design Tokens · v1.0.1
+ * 默认方案：日光纸本 + 书卷金（浅色主调，阅读 & 打印友好）。
+ * 深色变体通过 [data-theme="dark"] 激活，保留原深夜蓝 + 金色方案。
+ * 在 Agent 输出 HTML 路演三件套、BP 预览页、Q&A 手册时引入。
+ * ========================================================================= */
+
+:root {
+  /* ---- Paper（主背景层级）---- */
+  --opc-p-paper:   #FBF9F4;   /* 主背景：暖米白 */
+  --opc-p-paper-2: #FFFFFF;   /* 卡片白 */
+  --opc-p-paper-3: #F4EFE4;   /* 淡金米 */
+
+  /* ---- Ink（文字层级）---- */
+  --opc-p-ink:       #2B2A27; /* 主文字 · 墨黑 */
+  --opc-p-ink-soft:  #55524D; /* 次文字 */
+  --opc-p-ink-muted: #8B867E; /* 辅助文字 */
+
+  /* ---- Accent（强调色）---- */
+  --opc-p-accent:      #B8893A; /* 书卷金（主强调）*/
+  --opc-p-accent-2:    #D4A960; /* 亮金 */
+  --opc-p-accent-soft: #F5E9D0; /* 金色底纹 */
+  --opc-p-blue:        #2B4A7D; /* 学术深蓝（次强调）*/
+  --opc-p-blue-soft:   #EAF0F9;
+
+  /* ---- Semantic（中国金融规范：涨红跌绿）---- */
+  --opc-p-bull:      #D13B4A; /* 涨 / 正向 */
+  --opc-p-bear:      #10916E; /* 跌 / 风险 */
+  --opc-p-warn:      #C77700; /* 警示 */
+  --opc-p-warn-soft: #FDF3DF;
+
+  /* ---- Lines ---- */
+  --opc-p-line:      #E8E2D3;
+  --opc-p-line-soft: #EFEADD;
+
+  /* ---- Typography ---- */
+  --opc-p-font-display: "PingFang SC Semibold", "Source Han Sans SC", "PingFang SC", sans-serif;
+  --opc-p-font-body:    "PingFang SC", "Source Han Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --opc-p-font-serif:   "Songti SC", "Noto Serif CJK SC", "Times New Roman", serif;
+  --opc-p-font-mono:    "JetBrains Mono", "SF Mono", Consolas, monospace;
+
+  --opc-p-fs-cover:   42px;
+  --opc-p-fs-hero:    28px;
+  --opc-p-fs-h1:      24px;
+  --opc-p-fs-h2:      18px;
+  --opc-p-fs-body:    14px;
+  --opc-p-fs-caption: 12px;
+
+  --opc-p-lh-tight: 1.2;
+  --opc-p-lh-base:  1.75;
+
+  /* ---- Layout ---- */
+  --opc-p-max-w:     1180px;  /* 单页报告推荐宽度 */
+  --opc-p-slide-w:   1920px;  /* 独立 slide */
+  --opc-p-slide-h:   1080px;
+  --opc-p-slide-pad: 80px;
+
+  /* ---- Spacing ---- */
+  --opc-p-sp-1: 4px;
+  --opc-p-sp-2: 8px;
+  --opc-p-sp-3: 16px;
+  --opc-p-sp-4: 24px;
+  --opc-p-sp-5: 40px;
+  --opc-p-sp-6: 64px;
+
+  --opc-p-radius: 8px;
+  --opc-p-shadow: 0 2px 12px rgba(184, 137, 58, 0.08);
+}
+
+/* ==== Dark Variant（深色方案，按需激活）==== */
+[data-theme="dark"] {
+  --opc-p-paper:   #0B1220;
+  --opc-p-paper-2: #12203A;
+  --opc-p-paper-3: #0E1A2E;
+  --opc-p-ink:       #EAEAF0;
+  --opc-p-ink-soft:  #C5CCD9;
+  --opc-p-ink-muted: #94A3B8;
+  --opc-p-accent:      #E8B962;
+  --opc-p-accent-2:    #D4A960;
+  --opc-p-accent-soft: rgba(232,185,98,0.1);
+  --opc-p-line:      #1E293B;
+  --opc-p-line-soft: #253148;
+  --opc-p-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+/* ==== Page Shell ==== */
+.opc-page {
+  max-width: var(--opc-p-max-w);
+  margin: 0 auto;
+  background: var(--opc-p-paper);
+  color: var(--opc-p-ink);
+  font-family: var(--opc-p-font-body);
+  font-size: var(--opc-p-fs-body);
+  line-height: var(--opc-p-lh-base);
+}
+
+/* ==== Slide Shell（独立 slide 用）==== */
+.opc-slide {
+  width: var(--opc-p-slide-w);
+  height: var(--opc-p-slide-h);
+  padding: var(--opc-p-slide-pad);
+  background: var(--opc-p-paper);
+  color: var(--opc-p-ink);
+  box-shadow: var(--opc-p-shadow);
+  border-radius: var(--opc-p-radius);
+}
+
+/* ==== Typography ==== */
+.opc-cover-title {
+  font-family: var(--opc-p-font-display);
+  font-size: var(--opc-p-fs-cover);
+  line-height: var(--opc-p-lh-tight);
+  color: var(--opc-p-ink);
+  font-weight: 700;
+}
+.opc-cover-title em { color: var(--opc-p-accent); font-style: normal; }
+
+.opc-hero {
+  font-family: var(--opc-p-font-display);
+  font-size: var(--opc-p-fs-hero);
+  color: var(--opc-p-ink);
+  font-weight: 700;
+}
+
+.opc-big-number {
+  font-family: var(--opc-p-font-display);
+  font-size: 56px;
+  color: var(--opc-p-accent);
+  line-height: 1;
+  font-weight: 700;
+}
+
+.opc-positioning {
+  font-family: var(--opc-p-font-serif);
+  font-size: 17px;
+  line-height: 1.85;
+  font-style: italic;
+  color: var(--opc-p-ink);
+  padding: 14px 20px;
+  background: var(--opc-p-paper-3);
+  border-left: 4px solid var(--opc-p-accent);
+}
+
+.opc-bull { color: var(--opc-p-bull); font-weight: 700; }
+.opc-bear { color: var(--opc-p-bear); font-weight: 700; }
+.opc-warn { color: var(--opc-p-warn); font-weight: 700; }
+
+/* ==== Components ==== */
+.opc-kpi {
+  background: var(--opc-p-paper-2);
+  border: 1px solid var(--opc-p-line);
+  border-radius: var(--opc-p-radius);
+  border-top: 3px solid var(--opc-p-accent);
+  padding: var(--opc-p-sp-3) var(--opc-p-sp-4);
+}
+.opc-kpi__label {
+  font-size: var(--opc-p-fs-caption);
+  color: var(--opc-p-ink-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.opc-kpi__value {
+  font-family: var(--opc-p-font-display);
+  font-size: 24px;
+  color: var(--opc-p-ink);
+  font-weight: 700;
+  margin: 4px 0;
+}
+.opc-kpi__sub {
+  font-size: var(--opc-p-fs-caption);
+  color: var(--opc-p-ink-soft);
+}
+
+.opc-callout {
+  padding: 18px 22px;
+  border-radius: var(--opc-p-radius);
+  border-left: 4px solid var(--opc-p-accent);
+  background: var(--opc-p-accent-soft);
+  color: #5C4219;
+}
+.opc-callout--warn { background: var(--opc-p-warn-soft); border-color: var(--opc-p-warn); color: #6E4300; }
+.opc-callout--blue { background: var(--opc-p-blue-soft); border-color: var(--opc-p-blue); color: #1F365C; }
+
+.opc-quote {
+  border-left: 4px solid var(--opc-p-accent);
+  padding: var(--opc-p-sp-3) var(--opc-p-sp-4);
+  font-family: var(--opc-p-font-serif);
+  font-style: italic;
+  color: var(--opc-p-ink);
+}
+
+.opc-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--opc-p-paper-2);
+  border: 1px solid var(--opc-p-line);
+  border-radius: var(--opc-p-radius);
+  overflow: hidden;
+  font-size: 13px;
+}
+.opc-table th {
+  background: var(--opc-p-paper-3);
+  color: var(--opc-p-ink);
+  padding: 10px 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--opc-p-accent-2);
+  text-align: left;
+}
+.opc-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--opc-p-line-soft);
+  line-height: 1.7;
+  vertical-align: top;
+}
+.opc-table tr:nth-child(even) td { background: #FBFAF5; }
+
+/* ==== Print（A4 友好）==== */
+@media print {
+  body { background: #fff; }
+  .opc-page { box-shadow: none; }
+  .opc-callout { break-inside: avoid; }
+  .opc-kpi, .opc-table { break-inside: avoid; }
+}
